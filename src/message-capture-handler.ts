@@ -243,6 +243,23 @@ export class MessageCaptureHandler extends MessageHandler<HandlerData, ResponseM
             };
         }
 
+        /*
+         * Fallback for effect-handler broadcasts that aren't one of the dedicated Message
+         * subclasses above (draw, search, shuffle, status-condition, switch, tool-discard, etc.
+         * - most of pocket-tcg's effect handlers broadcast a plain `{type, components}` object
+         * rather than a typed class). Using the message's own `type` string as the trace action
+         * means these are at least distinguishable from each other and from '-response' messages
+         * (which never reach this far - see the comment on collectPlayedCardTemplateIds), rather
+         * than all collapsing into 'unknown'. Doesn't invent structured fields (cardTemplateId,
+         * etc.) that the message doesn't already carry.
+         */
+        if (msg.type && msg.type !== 'unknown') {
+            return {
+                ...baseEvent,
+                action: msg.type,
+            };
+        }
+
         return baseEvent;
     }
 

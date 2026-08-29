@@ -1,5 +1,13 @@
 export type TraceMessageRole = 'response' | 'status' | 'other';
 
+/**
+ * The known, structurally-enriched actions get their own literal (for autocomplete/documentation
+ * purposes); `(string & {})` additionally accepts any other message `type` string, since most
+ * effect handlers broadcast a plain `{type, components}` object rather than one of the message
+ * classes MessageCaptureHandler specifically recognizes - see its fallback branch. Keeping this a
+ * closed union would mean every new effect-handler message type silently collapsed into
+ * 'unknown' until someone remembered to add it here.
+ */
 export type TraceAction =
     | 'play-card'
     | 'evolve'
@@ -13,7 +21,8 @@ export type TraceAction =
     | 'knocked-out'
     | 'turn-summary'
     | 'game-over'
-    | 'unknown';
+    | 'unknown'
+    | (string & {});
 
 export type SimulationTraceEvent = {
     gameNumber: number;
