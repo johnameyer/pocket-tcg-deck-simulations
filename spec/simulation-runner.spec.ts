@@ -155,4 +155,30 @@ describe('SimulationRunner', () => {
             fs.rmSync(traceDir, { recursive: true, force: true });
         }
     });
+
+    it('should return the message log and trace events of a single game without writing files', async function() {
+        this.timeout(120000);
+        const traceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'deck-sim-single-'));
+        const runner = new SimulationRunner(mockRepository as unknown as CardRepository, {
+            traceEnabled: true,
+            traceDir,
+        });
+
+        const deck: DeckConfiguration = {
+            name: 'Single Game Deck',
+            cardIds: [ 'basic-creature', 'basic-supporter', 'basic-item' ],
+            energyTypes: [ 'fire', 'fire', 'fire' ],
+        };
+
+        try {
+            const { result, log, traceEvents } = await runner.runSingleGame(deck, deck);
+
+            expect(result.outcome).to.be.oneOf([ 'player1', 'player2', 'tie' ]);
+            expect(log.length).to.be.greaterThan(0);
+            expect(traceEvents.length).to.be.greaterThan(0);
+            expect(fs.readdirSync(traceDir)).to.have.length(0);
+        } finally {
+            fs.rmSync(traceDir, { recursive: true, force: true });
+        }
+    });
 });

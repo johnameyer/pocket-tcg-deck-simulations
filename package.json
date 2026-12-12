@@ -1,5 +1,5 @@
 {
-  "name": "@cards-ts/pocket-tcg",
+  "name": "@cards-ts/pocket-tcg-deck-simulations",
   "version": "0.0.1",
   "private": true,
   "description": "Battle mechanics for the Pokemon Pocket TCG game allowing for bot and strategy development.",
