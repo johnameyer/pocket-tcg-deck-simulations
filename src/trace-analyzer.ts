@@ -50,7 +50,21 @@ export function collectEvolvedCardNames(events: SimulationTraceEvent[]): Set<str
     return names;
 }
 
-export function findNeverPlayedCards(deckCardIds: string[], events: SimulationTraceEvent[]): string[] {
+export function findNeverPlayedCards(
+    deckCardIds: string[],
+    events: SimulationTraceEvent[],
+    getCardName: (templateId: string) => string | undefined,
+): string[] {
     const played = collectPlayedCardTemplateIds(events);
-    return deckCardIds.filter(cardId => !played.has(cardId));
+    const evolvedNames = collectEvolvedCardNames(events);
+    return deckCardIds.filter(cardId => {
+        if (played.has(cardId)) {
+            return false;
+        }
+        const name = getCardName(cardId);
+        if (name && evolvedNames.has(name)) {
+            return false;
+        }
+        return true;
+    });
 }

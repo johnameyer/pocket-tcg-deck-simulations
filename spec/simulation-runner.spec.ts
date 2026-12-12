@@ -119,7 +119,12 @@ describe('SimulationRunner', () => {
         const played = collectPlayedCardTemplateIds(events);
         expect(played.has('a1-001-bulbasaur')).to.equal(true);
         expect(played.has('a1-002-ivysaur')).to.equal(true);
-        expect(findNeverPlayedCards([ 'a1-001-bulbasaur', 'a1-002-ivysaur', 'a1-003-venusaur' ], events)).to.deep.equal([ 'a1-003-venusaur' ]);
+        expect(findNeverPlayedCards([ 'a1-001-bulbasaur', 'a1-002-ivysaur', 'a1-003-venusaur' ], events, () => undefined)).to.deep.equal([ 'a1-003-venusaur' ]);
+
+        // A card only ever reached by evolving into it counts as played once its name shows up in an evolution result
+        const evolvedIntoVenusaur = [{ ...events[events.length - 1], cardName: 'Venusaur' }];
+        const getCardName = (templateId: string) => templateId === 'a1-003-venusaur' ? 'Venusaur' : undefined;
+        expect(findNeverPlayedCards([ 'a1-003-venusaur' ], evolvedIntoVenusaur, getCardName)).to.deep.equal([]);
     });
 
     it('should write structured trace logs when enabled', async function() {
