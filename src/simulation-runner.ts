@@ -117,9 +117,24 @@ export class SimulationRunner {
     }
 
     /**
+     * Run a single game between two decks and return the outcome with points, along with
+     * the captured message log and trace events. Does not write anything to disk — callers
+     * decide how/where to persist the returned log and trace data.
+     */
+    public async runSingleGame(deck0: DeckConfiguration, deck1: DeckConfiguration, strategy: HandlerStrategy = 'default', ismctsOptions?: ISMCTSOptions, gameNumber = 1): Promise<{ result: GameResult; log: string; traceEvents: SimulationTraceEvent[] }> {
+        const handlers = await this.createHandlerChainAsync(strategy, ismctsOptions);
+        const result = this.runSingleGameInternal(deck0, deck1, handlers, gameNumber);
+        return {
+            result,
+            log: this.messageLog.join('\n'),
+            traceEvents: this.currentTraceEvents,
+        };
+    }
+
+    /**
      * Run a single game between two decks and return the outcome with points
      */
-    private runSingleGame(deck0: DeckConfiguration, deck1: DeckConfiguration, handlers: PlayerHandlers, gameNumber: number): GameResult {
+    private runSingleGameInternal(deck0: DeckConfiguration, deck1: DeckConfiguration, handlers: PlayerHandlers, gameNumber: number): GameResult {
         // Reset message log and handlers for this game (don't create a new array!)
         this.messageLog.length = 0; // Clear array in-place
         this.currentTraceEvents = [];
@@ -168,35 +183,26 @@ export class SimulationRunner {
         
         const finalState = driver.getState() as ControllerState<Controllers>;
         const result = this.determineWinner(finalState, deck0Position, deck1Position, stepCount);
-        
-        // Save game log to file
-        this.saveGameLog(gameNumber, result, stepCount, names);
-        if (this.traceEnabled) {
-            this.saveTraceLog(gameNumber, result, stepCount, names, this.currentTraceEvents);
-        }
-        
+
         return result;
     }
 
     /**
-     * Save game log to a file
+     * Save a single game's captured message log to a local file
      */
-    private saveGameLog(gameNumber: number, result: GameResult, stepCount: number, playerNames: string[]): void {
+    private saveGameLog(gameNumber: number, result: GameResult, log: string): void {
         const timestamp = new Date().toISOString();
         const gameDir = 'game_logs';
-        
+
         if (!fs.existsSync(gameDir)) {
             fs.mkdirSync(gameDir, { recursive: true });
         }
-        
+
         const fileName = `${gameDir}/game_${gameNumber}_${timestamp.replace(/[:.]/g, '-')}.log`;
-        
+
         const logContent = [
             `=== GAME ${gameNumber} ===`,
             `Timestamp: ${timestamp}`,
-            `Duration: ${stepCount} steps`,
-            `Player 1: ${playerNames[0]}`,
-            `Player 2: ${playerNames[1]}`,
             '',
             '=== OUTCOME ===',
             `Winner: ${result.outcome}`,
@@ -204,13 +210,13 @@ export class SimulationRunner {
             `Player 2 Points: ${result.player1Points}`,
             '',
             '=== MESSAGES ===',
-            ...this.messageLog,
+            log,
         ].join('\n');
-        
+
         fs.writeFileSync(fileName, logContent);
     }
 
-    private saveTraceLog(gameNumber: number, result: GameResult, stepCount: number, playerNames: string[], traceEvents: SimulationTraceEvent[]): void {
+    private saveTraceLog(gameNumber: number, result: GameResult, traceEvents: SimulationTraceEvent[]): void {
         const timestamp = new Date().toISOString();
         const traceDir = path.resolve(process.cwd(), this.traceDir);
 
@@ -219,7 +225,7 @@ export class SimulationRunner {
         }
 
         const fileName = `${traceDir}/game_${gameNumber}_${timestamp.replace(/[:.]/g, '-')}.trace.jsonl`;
-        const header = JSON.stringify({ gameNumber, timestamp, duration: stepCount, playerNames, result });
+        const header = JSON.stringify({ gameNumber, timestamp, result });
         const body = traceEvents.map(event => JSON.stringify(event)).join('\n');
         fs.writeFileSync(fileName, [ header, body ].filter(Boolean).join('\n'));
     }
@@ -397,10 +403,15 @@ export class SimulationRunner {
         const gameResults: GameResult[] = [];
 
         for (let i = 0; i < numGames; i++) {
-            const handlers = await this.createHandlerChainAsync(strategy, ismctsOptions);
-            const gameResult = this.runSingleGame(deck0, deck1, handlers, i + 1);
+            const gameNumber = i + 1;
+            const { result: gameResult, log, traceEvents } = await this.runSingleGame(deck0, deck1, strategy, ismctsOptions, gameNumber);
             gameResults.push(gameResult);
-            
+
+            this.saveGameLog(gameNumber, gameResult, log);
+            if (this.traceEnabled) {
+                this.saveTraceLog(gameNumber, gameResult, traceEvents);
+            }
+
             if (gameResult.outcome === 'player1') {
                 outcomes.player1Wins++;
             } else if (gameResult.outcome === 'player2') {
