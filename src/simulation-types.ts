@@ -6,7 +6,7 @@ export type DeckConfiguration = {
     energyTypes: AttachableEnergyType[];
 };
 
-export type GameOutcome = 'player1' | 'player2' | 'tie';
+export type GameOutcome = 'player1' | 'player2' | 'tie' | 'timeout';
 
 export type GameResult = {
     outcome: GameOutcome;
@@ -24,6 +24,7 @@ export type SimulationResult = {
         player1Wins: number;
         player2Wins: number;
         ties: number;
+        timeouts: number;
     };
     gameResults: GameResult[];
 };
@@ -32,4 +33,5 @@ export type SimulationStats = SimulationResult & {
     player1WinRate: number;
     player2WinRate: number;
     tieRate: number;
+    timeoutRate: number;
 };

@@ -166,6 +166,8 @@ async function runSimulation(config: SimulationConfig, gameRunner: SimulationRun
                 deck1WhenPlayer1++;
                 winnerName = `${config.deck1.name} (${deck1Position})`;
             }
+        } else if (result.outcome === 'timeout') {
+            winnerName = 'Timeout';
         } else {
             winnerName = 'Tie';
         }
@@ -186,6 +188,7 @@ async function runSimulation(config: SimulationConfig, gameRunner: SimulationRun
     console.log(`    - When Player 0: ${deck2WhenPlayer0} wins`);
     console.log(`    - When Player 1: ${deck2WhenPlayer1} wins`);
     console.log(`  Ties: ${stats.outcomes.ties} (${(stats.tieRate * 100).toFixed(1)}%)`);
+    console.log(`  Timeouts (turn limit): ${stats.outcomes.timeouts} (${(stats.timeoutRate * 100).toFixed(1)}%)`);
 }
 
 void yargs(hideBin(process.argv))
