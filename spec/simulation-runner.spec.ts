@@ -57,7 +57,7 @@ describe('SimulationRunner', () => {
 
         expect(result).to.exist;
         expect(result.totalGames).to.equal(5);
-        expect(result.outcomes.player1Wins + result.outcomes.player2Wins + result.outcomes.ties).to.equal(5);
+        expect(result.outcomes.player1Wins + result.outcomes.player2Wins + result.outcomes.ties + result.outcomes.timeouts).to.equal(5);
         // Validate that not all games are ties (tieRate < 100%)
         expect(result.tieRate).to.be.lessThan(1, 'Tie rate should be less than 100% - some games should have a decisive winner');
         // At least one decisive game should occur

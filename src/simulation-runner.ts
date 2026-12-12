@@ -359,11 +359,9 @@ export class SimulationRunner {
             outcome = 'player1';
         } else if (player1Points >= 3 && player1Points > player0Points) {
             outcome = 'player2';
-        } else if (turnCounter && turnCounter.turnNumber !== undefined && turnCounter.maxTurns !== undefined && turnCounter.turnNumber >= turnCounter.maxTurns) {
-            if (debug) {
-                console.log(`[SIMULATION] Game reached max turns: ${turnCounter.turnNumber}/${turnCounter.maxTurns} - TIE`);
-            }
-            outcome = 'tie';
+        } else if (state.completed) {
+            // Game ended via turn limit without anyone reaching 3 points
+            outcome = 'timeout';
         }
 
         if (debug) {
@@ -393,6 +391,7 @@ export class SimulationRunner {
             player1Wins: 0,
             player2Wins: 0,
             ties: 0,
+            timeouts: 0,
         };
         const gameResults: GameResult[] = [];
 
@@ -405,6 +404,8 @@ export class SimulationRunner {
                 outcomes.player1Wins++;
             } else if (gameResult.outcome === 'player2') {
                 outcomes.player2Wins++;
+            } else if (gameResult.outcome === 'timeout') {
+                outcomes.timeouts++;
             } else {
                 outcomes.ties++;
             }
@@ -426,6 +427,7 @@ export class SimulationRunner {
             player1WinRate: outcomes.player1Wins / numGames,
             player2WinRate: outcomes.player2Wins / numGames,
             tieRate: outcomes.ties / numGames,
+            timeoutRate: outcomes.timeouts / numGames,
         };
     }
 }
