@@ -6,11 +6,8 @@ import { EvolveResponseMessage } from '@cards-ts/pocket-tcg/dist/messages/respon
 import { AttackResponseMessage } from '@cards-ts/pocket-tcg/dist/messages/response/attack-response-message.js';
 import { UseAbilityResponseMessage } from '@cards-ts/pocket-tcg/dist/messages/response/use-ability-response-message.js';
 import { AttachEnergyResponseMessage } from '@cards-ts/pocket-tcg/dist/messages/response/attach-energy-response-message.js';
-import { CreaturePlayedMessage } from '@cards-ts/pocket-tcg/dist/messages/status/creature-played-message.js';
-import { ItemPlayedMessage } from '@cards-ts/pocket-tcg/dist/messages/status/item-played-message.js';
-import { SupporterPlayedMessage } from '@cards-ts/pocket-tcg/dist/messages/status/supporter-played-message.js';
+import { CardPlayedMessage } from '@cards-ts/pocket-tcg/dist/messages/status/card-played-message.js';
 import { ToolPlayedMessage } from '@cards-ts/pocket-tcg/dist/messages/status/tool-played-message.js';
-import { StadiumPlayedMessage } from '@cards-ts/pocket-tcg/dist/messages/status/stadium-played-message.js';
 import { EvolutionMessage } from '@cards-ts/pocket-tcg/dist/messages/status/evolution-message.js';
 import { AttackResultMessage } from '@cards-ts/pocket-tcg/dist/messages/status/attack-result-message.js';
 import { EnergyAttachedMessage } from '@cards-ts/pocket-tcg/dist/messages/status/energy-attached-message.js';
@@ -121,8 +118,8 @@ export class MessageCaptureHandler extends MessageHandler<HandlerData, ResponseM
             return {
                 ...baseEvent,
                 action: 'evolve',
-                cardTemplateId: msg.evolutionId,
-                evolutionTemplateId: msg.evolutionId,
+                cardTemplateId: msg.evolutionTemplateId,
+                evolutionTemplateId: msg.evolutionTemplateId,
                 fieldPosition: msg.position,
             };
         }
@@ -160,35 +157,13 @@ export class MessageCaptureHandler extends MessageHandler<HandlerData, ResponseM
             };
         }
 
-        if (msg instanceof CreaturePlayedMessage) {
+        if (msg instanceof CardPlayedMessage) {
             return {
                 ...baseEvent,
                 action: 'card-played',
                 cardTemplateId: msg.cardTemplateId,
                 cardName: msg.cardName,
-                cardType: 'creature',
-                sourcePlayerId: msg.playerId,
-            };
-        }
-
-        if (msg instanceof ItemPlayedMessage) {
-            return {
-                ...baseEvent,
-                action: 'card-played',
-                cardTemplateId: msg.cardTemplateId,
-                cardName: msg.cardName,
-                cardType: 'item',
-                sourcePlayerId: msg.playerId,
-            };
-        }
-
-        if (msg instanceof SupporterPlayedMessage) {
-            return {
-                ...baseEvent,
-                action: 'card-played',
-                cardTemplateId: msg.cardTemplateId,
-                cardName: msg.cardName,
-                cardType: 'supporter',
+                cardType: msg.cardType,
                 sourcePlayerId: msg.playerId,
             };
         }
@@ -200,21 +175,11 @@ export class MessageCaptureHandler extends MessageHandler<HandlerData, ResponseM
                 cardTemplateId: msg.cardTemplateId,
                 cardName: msg.cardName,
                 cardType: 'tool',
+                sourcePlayerId: msg.playerId,
                 targetPlayerId: msg.targetPlayerId,
                 targetFieldIndex: msg.targetFieldPosition,
-                sourcePlayerId: msg.playerId,
                 sourceCardName: msg.targetCardTemplateId,
-            };
-        }
-
-        if (msg instanceof StadiumPlayedMessage) {
-            return {
-                ...baseEvent,
-                action: 'card-played',
-                cardTemplateId: msg.cardTemplateId,
-                cardName: msg.cardName,
-                cardType: 'stadium',
-                sourcePlayerId: msg.playerId,
+                targetCardName: msg.targetCardName,
             };
         }
 
@@ -223,6 +188,7 @@ export class MessageCaptureHandler extends MessageHandler<HandlerData, ResponseM
                 ...baseEvent,
                 action: 'evolution-result',
                 cardName: msg.toName,
+                cardTemplateId: msg.toTemplateId,
                 sourceCardName: msg.fromName,
             };
         }
@@ -252,7 +218,7 @@ export class MessageCaptureHandler extends MessageHandler<HandlerData, ResponseM
             return {
                 ...baseEvent,
                 action: 'knocked-out',
-                cardName: msg.player,
+                cardName: msg.creatureName,
             };
         }
 
@@ -264,10 +230,16 @@ export class MessageCaptureHandler extends MessageHandler<HandlerData, ResponseM
         }
 
         if (msg instanceof GameOverMessage) {
+            if (msg.result.type === 'winner') {
+                return {
+                    ...baseEvent,
+                    action: 'game-over',
+                    sourcePlayerId: msg.result.playerId,
+                };
+            }
             return {
                 ...baseEvent,
                 action: 'game-over',
-                cardName: msg.player,
             };
         }
 
@@ -279,11 +251,7 @@ export class MessageCaptureHandler extends MessageHandler<HandlerData, ResponseM
             return 'response';
         }
         if (
-            msg instanceof CreaturePlayedMessage
-            || msg instanceof ItemPlayedMessage
-            || msg instanceof SupporterPlayedMessage
-            || msg instanceof ToolPlayedMessage
-            || msg instanceof StadiumPlayedMessage
+            msg instanceof CardPlayedMessage
             || msg instanceof EvolutionMessage
             || msg instanceof AttackResultMessage
             || msg instanceof EnergyAttachedMessage
