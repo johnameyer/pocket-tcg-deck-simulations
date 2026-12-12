@@ -2,3 +2,4 @@ export { SimulationRunner, HandlerStrategy, ISMCTSOptions, SimulationRunnerOptio
 export { DeckConfiguration, GameOutcome, GameResult, SimulationResult, SimulationStats } from './simulation-types.js';
 export { SimulationTraceEvent, SimulationTraceGame, TraceAction, TraceMessageRole } from './trace-types.js';
 export { collectPlayedCardTemplateIds, collectEvolvedCardNames, findNeverPlayedCards } from './trace-analyzer.js';
+export { DeckBuildDeterminizer, type DeckDefinition } from './determinizers/index.js';
