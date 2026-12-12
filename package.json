@@ -35,9 +35,9 @@
     "url": "https://github.com/johnameyer/pocket-tcg/issues"
   },
   "dependencies": {
-    "@cards-ts/core": "github:johnameyer/cards-ts#0f5be7f202efde509bece0eacb9a74adacbb9f13&path:libs/core",
-    "@cards-ts/ismcts-ai": "github:johnameyer/ismcts#355f099abde2a56895e04a6b82996a941cde486b",
-    "@cards-ts/pocket-tcg": "github:johnameyer/pocket-tcg#4e5728831ff14692c06fd7d0e24bcc74be5daf75",
+    "@cards-ts/core": "github:johnameyer/cards-ts#5f57e4786c297a6d1de0e4348fc8e446b2863454&path:libs/core",
+    "@cards-ts/ismcts-ai": "github:johnameyer/ismcts#e4096458e4ea28b028eb6fc48e029796428bec5b",
+    "@cards-ts/pocket-tcg": "github:johnameyer/pocket-tcg#44b5e26fd0c51c0138c4058bdac4ba68a6d008bd",
     "yargs": "^17.7.2"
   },
   "devDependencies": {

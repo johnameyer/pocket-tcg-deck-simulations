@@ -9,14 +9,14 @@ importers:
   .:
     dependencies:
       '@cards-ts/core':
-        specifier: github:johnameyer/cards-ts#0f5be7f202efde509bece0eacb9a74adacbb9f13&path:libs/core
-        version: https://codeload.github.com/johnameyer/cards-ts/tar.gz/0f5be7f202efde509bece0eacb9a74adacbb9f13#path:libs/core(@types/node@22.19.11)
+        specifier: github:johnameyer/cards-ts#5f57e4786c297a6d1de0e4348fc8e446b2863454&path:libs/core
+        version: https://codeload.github.com/johnameyer/cards-ts/tar.gz/5f57e4786c297a6d1de0e4348fc8e446b2863454#path:libs/core(@types/node@22.19.11)
       '@cards-ts/ismcts-ai':
-        specifier: github:johnameyer/ismcts#355f099abde2a56895e04a6b82996a941cde486b
-        version: https://codeload.github.com/johnameyer/ismcts/tar.gz/355f099abde2a56895e04a6b82996a941cde486b(@types/node@22.19.11)
+        specifier: github:johnameyer/ismcts#e4096458e4ea28b028eb6fc48e029796428bec5b
+        version: https://codeload.github.com/johnameyer/ismcts/tar.gz/e4096458e4ea28b028eb6fc48e029796428bec5b(@types/node@22.19.11)
       '@cards-ts/pocket-tcg':
-        specifier: github:johnameyer/pocket-tcg#4e5728831ff14692c06fd7d0e24bcc74be5daf75
-        version: https://codeload.github.com/johnameyer/pocket-tcg/tar.gz/4e5728831ff14692c06fd7d0e24bcc74be5daf75(@types/node@22.19.11)
+        specifier: github:johnameyer/pocket-tcg#44b5e26fd0c51c0138c4058bdac4ba68a6d008bd
+        version: https://codeload.github.com/johnameyer/pocket-tcg/tar.gz/44b5e26fd0c51c0138c4058bdac4ba68a6d008bd(@types/node@22.19.11)
       yargs:
         specifier: ^17.7.2
         version: 17.7.2
@@ -90,25 +90,20 @@ packages:
   '@cards-ts/core@0.8.2':
     resolution: {integrity: sha512-PAw1V1pk+63/+ovr84R8UbYDTQg9M5+ELlZ/ctM95jsLbOfXsMDXPAQ6zEBTYFSZjDPSiG4b68JZrBLwiwwcLg==}
 
-  '@cards-ts/core@https://codeload.github.com/johnameyer/cards-ts/tar.gz/0f5be7f202efde509bece0eacb9a74adacbb9f13#path:libs/core':
-    resolution: {path: libs/core, tarball: https://codeload.github.com/johnameyer/cards-ts/tar.gz/0f5be7f202efde509bece0eacb9a74adacbb9f13}
+  '@cards-ts/core@https://codeload.github.com/johnameyer/cards-ts/tar.gz/5f57e4786c297a6d1de0e4348fc8e446b2863454#path:libs/core':
+    resolution: {path: libs/core, tarball: https://codeload.github.com/johnameyer/cards-ts/tar.gz/5f57e4786c297a6d1de0e4348fc8e446b2863454}
     version: 0.8.2
 
   '@cards-ts/euchre@0.8.3':
     resolution: {integrity: sha512-8OD2fafFnd8TnehLgqgoq8ppfX6ctzFKQ4A9l6Jl5Y9x+/R+oZ2OAmtomzQ6zdhXtuToD/5oAPiU3/Q0fUTlyA==}
     hasBin: true
 
-  '@cards-ts/ismcts-ai@https://codeload.github.com/johnameyer/ismcts/tar.gz/355f099abde2a56895e04a6b82996a941cde486b':
-    resolution: {tarball: https://codeload.github.com/johnameyer/ismcts/tar.gz/355f099abde2a56895e04a6b82996a941cde486b}
+  '@cards-ts/ismcts-ai@https://codeload.github.com/johnameyer/ismcts/tar.gz/e4096458e4ea28b028eb6fc48e029796428bec5b':
+    resolution: {tarball: https://codeload.github.com/johnameyer/ismcts/tar.gz/e4096458e4ea28b028eb6fc48e029796428bec5b}
     version: 0.0.0
 
-  '@cards-ts/pocket-tcg@https://codeload.github.com/johnameyer/pocket-tcg/tar.gz/4e5728831ff14692c06fd7d0e24bcc74be5daf75':
-    resolution: {tarball: https://codeload.github.com/johnameyer/pocket-tcg/tar.gz/4e5728831ff14692c06fd7d0e24bcc74be5daf75}
-    version: 0.0.1
-    hasBin: true
-
-  '@cards-ts/pocket-tcg@https://codeload.github.com/johnameyer/pocket-tcg/tar.gz/b474560fd22f413847d16e0e1be1fe5c0b8b4099':
-    resolution: {tarball: https://codeload.github.com/johnameyer/pocket-tcg/tar.gz/b474560fd22f413847d16e0e1be1fe5c0b8b4099}
+  '@cards-ts/pocket-tcg@https://codeload.github.com/johnameyer/pocket-tcg/tar.gz/44b5e26fd0c51c0138c4058bdac4ba68a6d008bd':
+    resolution: {tarball: https://codeload.github.com/johnameyer/pocket-tcg/tar.gz/44b5e26fd0c51c0138c4058bdac4ba68a6d008bd}
     version: 0.0.1
     hasBin: true
 
@@ -1936,7 +1931,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@cards-ts/core@https://codeload.github.com/johnameyer/cards-ts/tar.gz/0f5be7f202efde509bece0eacb9a74adacbb9f13#path:libs/core(@types/node@22.19.11)':
+  '@cards-ts/core@https://codeload.github.com/johnameyer/cards-ts/tar.gz/5f57e4786c297a6d1de0e4348fc8e446b2863454#path:libs/core(@types/node@22.19.11)':
     dependencies:
       inquirer: 9.3.8(@types/node@22.19.11)
       inquirer-orderedcheckbox: 1.0.0
@@ -1955,25 +1950,17 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@cards-ts/ismcts-ai@https://codeload.github.com/johnameyer/ismcts/tar.gz/355f099abde2a56895e04a6b82996a941cde486b(@types/node@22.19.11)':
+  '@cards-ts/ismcts-ai@https://codeload.github.com/johnameyer/ismcts/tar.gz/e4096458e4ea28b028eb6fc48e029796428bec5b(@types/node@22.19.11)':
     dependencies:
-      '@cards-ts/core': https://codeload.github.com/johnameyer/cards-ts/tar.gz/0f5be7f202efde509bece0eacb9a74adacbb9f13#path:libs/core(@types/node@22.19.11)
+      '@cards-ts/core': https://codeload.github.com/johnameyer/cards-ts/tar.gz/5f57e4786c297a6d1de0e4348fc8e446b2863454#path:libs/core(@types/node@22.19.11)
       '@cards-ts/euchre': 0.8.3(@types/node@22.19.11)
-      '@cards-ts/pocket-tcg': https://codeload.github.com/johnameyer/pocket-tcg/tar.gz/b474560fd22f413847d16e0e1be1fe5c0b8b4099(@types/node@22.19.11)
+      '@cards-ts/pocket-tcg': https://codeload.github.com/johnameyer/pocket-tcg/tar.gz/44b5e26fd0c51c0138c4058bdac4ba68a6d008bd(@types/node@22.19.11)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@cards-ts/pocket-tcg@https://codeload.github.com/johnameyer/pocket-tcg/tar.gz/4e5728831ff14692c06fd7d0e24bcc74be5daf75(@types/node@22.19.11)':
+  '@cards-ts/pocket-tcg@https://codeload.github.com/johnameyer/pocket-tcg/tar.gz/44b5e26fd0c51c0138c4058bdac4ba68a6d008bd(@types/node@22.19.11)':
     dependencies:
-      '@cards-ts/core': https://codeload.github.com/johnameyer/cards-ts/tar.gz/0f5be7f202efde509bece0eacb9a74adacbb9f13#path:libs/core(@types/node@22.19.11)
-      '@cards-ts/state-machine': 0.8.2(@types/node@22.19.11)
-      yargs: 17.7.2
-    transitivePeerDependencies:
-      - '@types/node'
-
-  '@cards-ts/pocket-tcg@https://codeload.github.com/johnameyer/pocket-tcg/tar.gz/b474560fd22f413847d16e0e1be1fe5c0b8b4099(@types/node@22.19.11)':
-    dependencies:
-      '@cards-ts/core': https://codeload.github.com/johnameyer/cards-ts/tar.gz/0f5be7f202efde509bece0eacb9a74adacbb9f13#path:libs/core(@types/node@22.19.11)
+      '@cards-ts/core': https://codeload.github.com/johnameyer/cards-ts/tar.gz/5f57e4786c297a6d1de0e4348fc8e446b2863454#path:libs/core(@types/node@22.19.11)
       '@cards-ts/state-machine': 0.8.2(@types/node@22.19.11)
       yargs: 17.7.2
     transitivePeerDependencies:
